@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Malpani Products — Packing Material Stock &amp; PO Follow-up Dashboard</title>
+<meta name="description" content="Packing material stock overview, low-stock alerts and late PO follow-up mail drafts. Upload the two Excel files and the dashboard rebuilds instantly.">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">M</div>
+      <div>
+        <h1>Packing Material Dashboard</h1>
+        <p>Malpani Products Pvt Ltd &middot; Stock overview, low-stock risk &amp; pending PO follow-up</p>
+      </div>
+    </div>
+    <nav class="topnav">
+      <a href="#overview">Overview</a>
+      <a href="#actions">Action Centre</a>
+      <a href="#suppliers">Supplier Follow-up</a>
+      <a href="#pos">PO Table</a>
+      <a href="#stock">Stock Table</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ============ DATA CONTROLS ============ -->
+  <section class="panel controls" id="data-controls">
+    <div class="controls-row">
+      <div class="control-group grow">
+        <label>Upload the two Excel files (dashboard rebuilds instantly — nothing is uploaded to a server)</label>
+        <div class="btn-row">
+          <label class="btn btn-primary" for="stockFile">📦 Stock Report .xlsx</label>
+          <input type="file" id="stockFile" accept=".xlsx,.xls" hidden>
+          <label class="btn btn-primary" for="poFile">🧾 PO List .xlsx</label>
+          <input type="file" id="poFile" accept=".xlsx,.xls" hidden>
+          <button class="btn btn-ghost" id="resetSampleBtn" type="button">↺ Reset to sample data</button>
+        </div>
+        <div class="file-chips" id="fileChips"><span class="chip">Loading data…</span></div>
+        <p class="hint">On GitHub Pages the page also auto-loads <code>data/stock.xlsx</code> + <code>data/po.xlsx</code> from this repo if present — replace those two files and the dashboard updates itself. You can also drag &amp; drop a file anywhere on this page.</p>
+      </div>
+      <div class="control-group">
+        <label for="asOfDate">Report “as-on” date (late = delivery date before this)</label>
+        <input type="date" id="asOfDate">
+        <label for="senderName" style="margin-top:10px">Your sign-off for follow-up mails</label>
+        <div class="signoff-grid">
+          <input type="text" id="senderName" placeholder="Your name">
+          <input type="text" id="senderRole" placeholder="Designation (e.g. Purchase Department)">
+          <input type="text" id="senderPhone" placeholder="Phone (optional)">
+        </div>
+        <p class="hint">Saved only in this browser. Used in every mail draft.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ KPI STRIP ============ -->
+  <section id="overview">
+    <div class="section-head"><h2>Overview</h2><span id="overviewMeta" class="muted"></span></div>
+    <div class="kpi-grid" id="kpiGrid"></div>
+  </section>
+
+  <!-- ============ ACTION CENTRE ============ -->
+  <section id="actions">
+    <div class="section-head"><h2>Action Centre — what needs attention first</h2></div>
+    <div class="panel"><ul class="insights" id="insightsList"><li>Loading…</li></ul></div>
+  </section>
+
+  <!-- ============ CHARTS ============ -->
+  <section class="chart-grid">
+    <div class="card">
+      <h3>Stock health (items by cover)</h3>
+      <div class="donut-wrap">
+        <div class="donut" id="stockDonut"><span id="stockDonutCenter">–</span></div>
+        <ul class="legend" id="stockLegend"></ul>
+      </div>
+      <p class="hint">Only items tracked in the “No Of Month Stock” sheet have a cover value; the rest are counted as Zero / In Stock.</p>
+    </div>
+    <div class="card">
+      <h3>Late PO lines by supplier</h3>
+      <div id="lateBySupplierChart" class="bars"></div>
+      <p class="hint">Late = delivery date passed &amp; balance quantity still pending, as on the report date above.</p>
+    </div>
+    <div class="card">
+      <h3>How overdue are the late POs?</h3>
+      <div id="ageingChart" class="bars"></div>
+      <p class="hint">Ageing of balance quantity still awaited against the promised delivery date.</p>
+    </div>
+    <div class="card">
+      <h3>Top monthly consumption items</h3>
+      <div id="consumptionChart" class="bars"></div>
+      <p class="hint">From the consumption sheet in the stock file — highest-running items get priority in follow-up.</p>
+    </div>
+    <div class="card">
+      <h3>Items by packing category</h3>
+      <div id="categoryChart" class="bars"></div>
+      <p class="hint">Auto-classified from item names; zero-stock count shown in brackets.</p>
+    </div>
+    <div class="card">
+      <h3>Pending PO value by supplier (₹ lakh)</h3>
+      <div id="poValueChart" class="bars"></div>
+      <p class="hint">Balance-to-deliver quantity × net price, for all open PO lines.</p>
+    </div>
+  </section>
+
+  <!-- ============ SUPPLIER FOLLOW-UP SUMMARY ============ -->
+  <section id="suppliers">
+    <div class="section-head">
+      <h2>Supplier follow-up summary</h2>
+      <button class="btn btn-danger" id="mailAllLateBtn" type="button">✉ Draft one mail per late supplier</button>
+    </div>
+    <div class="panel table-panel">
+      <p class="hint" style="margin:0 0 10px">One row per supplier with late / part-supplied balances. Click <b>✉ Mail Supplier</b> to open a ready-to-send follow-up draft (in your default mail app) listing every pending PO line for that supplier in a table.</p>
+      <div class="table-scroll"><table id="supplierTable">
+        <thead><tr><th>Supplier</th><th>Late lines</th><th>No supply yet</th><th>Part supplied</th><th>Oldest due date</th><th>Max overdue</th><th>Balance value</th><th></th></tr></thead>
+        <tbody id="supplierTableBody"></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <!-- ============ PO TABLE ============ -->
+  <section id="pos">
+    <div class="section-head">
+      <h2>Purchase Order table</h2>
+      <div class="btn-row">
+        <button class="btn btn-warn" id="exportLateBtn" type="button">⬇ Export late POs (CSV)</button>
+        <button class="btn btn-ghost" id="exportPoBtn" type="button">⬇ Export all POs (CSV)</button>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="filters">
+        <input type="search" id="poSearch" placeholder="Search PO no, supplier, item, material code…">
+        <select id="poStatusFilter">
+          <option value="all">All statuses</option>
+          <option value="late-nosupply">🔴 Late — no supply yet</option>
+          <option value="late-part">🟠 Late — part supplied</option>
+          <option value="late-all" selected>⏰ All late (no supply + part)</option>
+          <option value="due7">Due within 7 days</option>
+          <option value="due30">Due within 30 days</option>
+          <option value="upcoming">Upcoming (&gt;30 days)</option>
+          <option value="delivered">Fully delivered</option>
+        </select>
+        <select id="poSupplierFilter"><option value="">All suppliers</option></select>
+        <span class="muted" id="poCount"></span>
+      </div>
+      <div class="table-scroll"><table id="poTable">
+        <thead><tr>
+          <th>PO No.</th><th>Supplier</th><th>PO Date</th><th>Delivery Due</th><th>Material</th><th>Item</th>
+          <th class="num">Order Qty</th><th class="num">Received</th><th class="num">Balance</th><th>Supplied</th>
+          <th class="num">Balance Value</th><th>Status</th><th></th>
+        </tr></thead>
+        <tbody id="poTableBody"></tbody>
+      </table></div>
+      <p class="hint">“Supplied” shows received vs ordered. Red/amber rows are overdue as on the report date — use ✉ Draft Mail on any row for a single-PO follow-up.</p>
+    </div>
+  </section>
+
+  <!-- ============ STOCK TABLE ============ -->
+  <section id="stock">
+    <div class="section-head"><h2>Packing material stock table</h2><span class="muted" id="stockCount"></span></div>
+    <div class="panel">
+      <div class="filters">
+        <input type="search" id="stockSearch" placeholder="Search item code or name…">
+        <select id="stockStatusFilter">
+          <option value="all">All stock statuses</option>
+          <option value="zero">Zero stock</option>
+          <option value="critical">Critical (&lt;1 month cover)</option>
+          <option value="low">Low (&lt;2 months cover)</option>
+          <option value="watch">Watch (2–3 months)</option>
+          <option value="slow">Slow / excess (&gt;6 months)</option>
+          <option value="ok">Healthy (3–6 months)</option>
+        </select>
+        <select id="stockCategoryFilter"><option value="">All categories</option></select>
+      </div>
+      <div class="table-scroll"><table id="stockTable">
+        <thead><tr>
+          <th>Item Code</th><th>Item Name</th><th>Category</th><th class="num">Current Qty</th><th class="num">Pending Order</th>
+          <th class="num">Total</th><th class="num">Monthly Avg</th><th class="num">Months Cover</th><th>Status</th><th>Remark</th>
+        </tr></thead>
+        <tbody id="stockTableBody"></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>Built from <b>2 Daily Stock Report Packing Material.xlsx</b> + daily PO list · Malpani Products Pvt Ltd · For Power BI Desktop, import <code>data/cleaned/stock.csv</code> and <code>data/cleaned/po.csv</code> — see <code>powerbi/README-PowerBI.md</code>. Full setup &amp; weekly update steps: <code>README.md</code>.</p>
+  </footer>
+</div>
+
+<!-- ============ MAIL MODAL ============ -->
+<div class="modal-backdrop" id="mailModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mailModalTitle">
+    <div class="modal-head">
+      <h3 id="mailModalTitle">Follow-up mail draft</h3>
+      <button class="icon-btn" id="mailCloseBtn" type="button" aria-label="Close">✕</button>
+    </div>
+    <label class="field-label">To (supplier e-mail — not in the Excel files, type/paste it here)</label>
+    <input type="email" id="mailTo" placeholder="supplier@example.com">
+    <label class="field-label">Subject</label>
+    <input type="text" id="mailSubject">
+    <label class="field-label">Body — edit freely before sending</label>
+    <textarea id="mailBody" rows="16"></textarea>
+    <div class="btn-row modal-actions">
+      <button class="btn btn-primary" id="mailOpenBtn" type="button">✉ Open in my mail app</button>
+      <button class="btn btn-ghost" id="mailCopyBtn" type="button">⧉ Copy draft</button>
+      <span class="muted" id="mailStatus"></span>
+    </div>
+    <p class="hint">“Open in my mail app” creates a draft in your default mail program (Outlook / Windows Mail / Gmail handler) with the table of pending POs already filled in.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="data/sample-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

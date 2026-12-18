@@ -1,0 +1,11 @@
+# OS / editor noise
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+*.log
+
+# NOTE: data/stock.xlsx and data/po.xlsx are intentionally committed —
+# the live GitHub Pages dashboard reads them on every load.
+# If your data is confidential, delete those two files (and data/sample-data.js,
+# data/cleaned/) before pushing and use drag-and-drop locally instead. See README.md.
