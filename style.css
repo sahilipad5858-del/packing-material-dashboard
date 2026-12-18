@@ -22,9 +22,13 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font-size:.86em}
 .brand-mark{width:46px;height:46px;border-radius:10px;background:var(--accent2);color:#fff;font-weight:800;font-size:24px;display:flex;align-items:center;justify-content:center}
 .brand h1{color:#fff;font-size:21px;letter-spacing:.2px}
 .brand p{margin:2px 0 0;color:#b9cbdd;font-size:13px}
-.topnav{display:flex;gap:6px;flex-wrap:wrap}
-.topnav a{color:#dce8f4;text-decoration:none;font-size:13.5px;padding:7px 12px;border-radius:20px}
-.topnav a:hover{background:rgba(255,255,255,.14);color:#fff}
+/* ---- tab bar (sticky inside header) ---- */
+.tabbar{display:flex;gap:4px;max-width:1440px;margin:0 auto;padding:0 22px 10px;overflow-x:auto;scrollbar-width:thin}
+.tabbar button{appearance:none;background:transparent;border:1px solid transparent;color:#b9cbdd;font:inherit;font-size:14px;font-weight:600;padding:8px 16px;border-radius:20px;cursor:pointer;white-space:nowrap;transition:.15s}
+.tabbar button:hover{background:rgba(255,255,255,.12);color:#fff}
+.tabbar button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.tabbar button[aria-selected="true"]{background:#fff;color:var(--navy);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.tab-panel[hidden]{display:none!important}
 
 .wrap{max-width:1440px;margin:0 auto;padding:22px}
 section{margin-bottom:28px}

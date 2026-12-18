@@ -68,7 +68,9 @@ python tools/build_sample_data.py
 
 ## 📊 What the dashboard shows
 
-- **Overview KPIs:** items tracked, zero-stock %, low cover (<2 months), slow/excess (>6 months), open PO lines/POs/suppliers, late lines split (no-supply vs part-supplied), late balance value, due-in-7-days.
+The page is organised into **tabs** in the top bar (each tab shows only its own information; the URL hash — e.g. `#pos` — selects a tab directly):
+
+- **📊 Overview tab — KPIs + Action Centre:** items tracked, zero-stock %, low cover (<2 months), slow/excess (>6 months), open PO lines/POs/suppliers, late lines split (no-supply vs part-supplied), late balance value, due-in-7-days.
 - **Action Centre:** auto-generated priorities — zero-stock items with regular consumption, low-stock items that also have a late PO (chase those suppliers first), worst late supplier, oldest overdue PO, deliveries due this week, slow-moving blockage, total pending PO value.
 - **Charts:** stock-health donut, late lines by supplier, overdue ageing buckets, top consumption items, items by packing category, pending PO value by supplier.
 - **Tables:** full stock table and full PO table (search + filters + supplied-progress bars), CSV export for late POs / all POs.

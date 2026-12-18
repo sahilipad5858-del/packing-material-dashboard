@@ -19,14 +19,14 @@
         <p>Malpani Products Pvt Ltd &middot; Stock overview, low-stock risk &amp; pending PO follow-up</p>
       </div>
     </div>
-    <nav class="topnav">
-      <a href="#overview">Overview</a>
-      <a href="#actions">Action Centre</a>
-      <a href="#suppliers">Supplier Follow-up</a>
-      <a href="#pos">PO Table</a>
-      <a href="#stock">Stock Table</a>
-    </nav>
   </div>
+  <nav class="tabbar" role="tablist" aria-label="Dashboard views">
+    <button type="button" role="tab" id="tabbtn-overview" data-set-tab="overview" aria-selected="true" aria-controls="panel-overview">📊 Overview</button>
+    <button type="button" role="tab" id="tabbtn-charts" data-set-tab="charts" aria-selected="false" aria-controls="panel-charts" tabindex="-1">📈 Charts &amp; Analysis</button>
+    <button type="button" role="tab" id="tabbtn-suppliers" data-set-tab="suppliers" aria-selected="false" aria-controls="panel-suppliers" tabindex="-1">✉️ Supplier Follow-up</button>
+    <button type="button" role="tab" id="tabbtn-pos" data-set-tab="pos" aria-selected="false" aria-controls="panel-pos" tabindex="-1">🧾 Purchase Orders</button>
+    <button type="button" role="tab" id="tabbtn-stock" data-set-tab="stock" aria-selected="false" aria-controls="panel-stock" tabindex="-1">📦 Stock</button>
+  </nav>
 </header>
 
 <div class="wrap">
@@ -60,6 +60,8 @@
     </div>
   </section>
 
+  <!-- ============ TAB: OVERVIEW ============ -->
+  <div class="tab-panel" id="panel-overview" role="tabpanel" aria-labelledby="tabbtn-overview">
   <!-- ============ KPI STRIP ============ -->
   <section id="overview">
     <div class="section-head"><h2>Overview</h2><span id="overviewMeta" class="muted"></span></div>
@@ -71,7 +73,10 @@
     <div class="section-head"><h2>Action Centre — what needs attention first</h2></div>
     <div class="panel"><ul class="insights" id="insightsList"><li>Loading…</li></ul></div>
   </section>
+  </div>
 
+  <!-- ============ TAB: CHARTS ============ -->
+  <div class="tab-panel" id="panel-charts" role="tabpanel" aria-labelledby="tabbtn-charts" hidden>
   <!-- ============ CHARTS ============ -->
   <section class="chart-grid">
     <div class="card">
@@ -108,7 +113,10 @@
       <p class="hint">Balance-to-deliver quantity × net price, for all open PO lines.</p>
     </div>
   </section>
+  </div>
 
+  <!-- ============ TAB: SUPPLIER FOLLOW-UP ============ -->
+  <div class="tab-panel" id="panel-suppliers" role="tabpanel" aria-labelledby="tabbtn-suppliers" hidden>
   <!-- ============ SUPPLIER FOLLOW-UP SUMMARY ============ -->
   <section id="suppliers">
     <div class="section-head">
@@ -123,7 +131,10 @@
       </table></div>
     </div>
   </section>
+  </div>
 
+  <!-- ============ TAB: PURCHASE ORDERS ============ -->
+  <div class="tab-panel" id="panel-pos" role="tabpanel" aria-labelledby="tabbtn-pos" hidden>
   <!-- ============ PO TABLE ============ -->
   <section id="pos">
     <div class="section-head">
@@ -160,7 +171,10 @@
       <p class="hint">“Supplied” shows received vs ordered. Red/amber rows are overdue as on the report date — use ✉ Draft Mail on any row for a single-PO follow-up.</p>
     </div>
   </section>
+  </div>
 
+  <!-- ============ TAB: STOCK ============ -->
+  <div class="tab-panel" id="panel-stock" role="tabpanel" aria-labelledby="tabbtn-stock" hidden>
   <!-- ============ STOCK TABLE ============ -->
   <section id="stock">
     <div class="section-head"><h2>Packing material stock table</h2><span class="muted" id="stockCount"></span></div>
@@ -187,6 +201,7 @@
       </table></div>
     </div>
   </section>
+  </div>
 
   <footer class="footer">
     <p>Built from <b>2 Daily Stock Report Packing Material.xlsx</b> + daily PO list · Malpani Products Pvt Ltd · For Power BI Desktop, import <code>data/cleaned/stock.csv</code> and <code>data/cleaned/po.csv</code> — see <code>powerbi/README-PowerBI.md</code>. Full setup &amp; weekly update steps: <code>README.md</code>.</p>

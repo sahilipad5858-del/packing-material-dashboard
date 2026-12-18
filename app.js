@@ -795,6 +795,28 @@
     });
   }
 
+  /* ---------------- tabs ---------------- */
+  var TAB_NAMES = ["overview", "charts", "suppliers", "pos", "stock"];
+  function tabFromHash() {
+    var h = (location.hash || "").replace(/^#/, "");
+    if (h === "actions") return "overview";
+    return TAB_NAMES.indexOf(h) >= 0 ? h : "overview";
+  }
+  function switchTab(name, opts) {
+    if (TAB_NAMES.indexOf(name) < 0) name = "overview";
+    TAB_NAMES.forEach(function (t) {
+      var panel = document.getElementById("panel-" + t);
+      var btn = document.getElementById("tabbtn-" + t);
+      if (panel) panel.hidden = t !== name;
+      if (btn) { btn.setAttribute("aria-selected", t === name ? "true" : "false"); btn.tabIndex = t === name ? 0 : -1; }
+    });
+    state.activeTab = name;
+    if (!opts || !opts.skipHash) {
+      try { history.replaceState(null, "", "#" + name); } catch (e) { location.hash = name; }
+    }
+    window.scrollTo(0, 0);
+  }
+
   /* ---------------- init & events ---------------- */
   function loadSample() {
     if (!window.SAMPLE_DATA) return false;
@@ -820,6 +842,22 @@
         try { localStorage.setItem("pm.sender", JSON.stringify({ name: $("senderName").value, role: $("senderRole").value, phone: $("senderPhone").value })); } catch (e) { }
       });
     });
+
+    // tab bar
+    document.querySelectorAll("[data-set-tab]").forEach(function (btn) {
+      btn.addEventListener("click", function () { switchTab(btn.getAttribute("data-set-tab")); });
+    });
+    var tabbarEl = document.querySelector(".tabbar");
+    if (tabbarEl) tabbarEl.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      var btns = Array.prototype.slice.call(document.querySelectorAll("[data-set-tab]"));
+      var i = btns.indexOf(document.activeElement);
+      if (i < 0) return;
+      var n = (i + (e.key === "ArrowRight" ? 1 : -1) + btns.length) % btns.length;
+      btns[n].focus(); switchTab(btns[n].getAttribute("data-set-tab"));
+    });
+    window.addEventListener("hashchange", function () { switchTab(tabFromHash(), { skipHash: true }); });
+    switchTab(tabFromHash(), { skipHash: true });
 
     if (!loadSample()) { setAsOf(new Date()); }
     renderAll();
