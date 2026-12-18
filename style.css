@@ -19,7 +19,8 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font-size:.86em}
 .topbar{background:linear-gradient(90deg,var(--navy),var(--navy2));color:#fff;position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(0,0,0,.25)}
 .topbar-inner{max-width:1440px;margin:0 auto;padding:14px 22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .brand{display:flex;gap:14px;align-items:center}
-.brand-mark{width:46px;height:46px;border-radius:10px;background:var(--accent2);color:#fff;font-weight:800;font-size:24px;display:flex;align-items:center;justify-content:center}
+.brand-logo{background:#fff;border-radius:10px;padding:5px 9px;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 1px 5px rgba(0,0,0,.25)}
+.brand-logo img{height:52px;width:auto;display:block}
 .brand h1{color:#fff;font-size:21px;letter-spacing:.2px}
 .brand p{margin:2px 0 0;color:#b9cbdd;font-size:13px}
 /* ---- tab bar (sticky inside header) ---- */
@@ -138,7 +139,8 @@ td.num,th.num{text-align:right}
   .wrap{padding:12px}
   .topbar-inner{padding:10px 14px 6px;gap:8px}
   .brand{gap:10px}
-  .brand-mark{width:38px;height:38px;font-size:20px;border-radius:9px}
+  .brand-logo{padding:4px 7px;border-radius:8px}
+  .brand-logo img{height:40px}
   .brand h1{font-size:17px}
   .brand p{font-size:11.5px;line-height:1.35}
   .tabbar{padding:0 12px 9px;gap:6px}
