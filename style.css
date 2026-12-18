@@ -5,8 +5,8 @@
   --pill-red-bg:#fdecec; --pill-amber-bg:#fdf3e3; --pill-green-bg:#e6f4ea; --pill-grey-bg:#edf1f5;
   --radius:12px; --shadow:0 2px 10px rgba(15,42,68,.08);
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
 h1,h2,h3{margin:0;color:var(--navy)}
 a{color:var(--accent)}
@@ -76,7 +76,7 @@ textarea{font-family:Consolas,"Courier New",monospace;font-size:13px;line-height
 .insights b{color:var(--navy)}
 
 /* ---- charts ---- */
-.chart-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:16px}
+.chart-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:16px}
 .donut-wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
 .donut{width:150px;height:150px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;background:#e8eef4}
 .donut span{background:#fff;width:86px;height:86px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--navy);font-size:17px;text-align:center;line-height:1.15;padding:6px}
@@ -125,4 +125,65 @@ td.num,th.num{text-align:right}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 20px;border-radius:10px;z-index:200;font-weight:600;box-shadow:0 8px 30px rgba(0,0,0,.3);max-width:90vw;text-align:center}
 .footer{color:var(--grey);font-size:13px;line-height:1.6;padding:6px 2px 30px}
 .drag-over{outline:3px dashed var(--accent2);outline-offset:-6px}
-@media(max-width:640px){.brand h1{font-size:18px}.kpi .kpi-value{font-size:25px}.bar-row{grid-template-columns:minmax(95px,1.4fr) 2fr 52px}}
+/* ---- Android / small-phone perfect fit ---- */
+.tabbar{scrollbar-width:none}
+.tabbar::-webkit-scrollbar{display:none}
+@media(max-width:900px){
+  .topbar-inner{padding:12px 16px}
+  .tabbar{padding:0 16px 10px}
+  .wrap{padding:16px}
+  section{margin-bottom:22px}
+}
+@media(max-width:640px){
+  .wrap{padding:12px}
+  .topbar-inner{padding:10px 14px 6px;gap:8px}
+  .brand{gap:10px}
+  .brand-mark{width:38px;height:38px;font-size:20px;border-radius:9px}
+  .brand h1{font-size:17px}
+  .brand p{font-size:11.5px;line-height:1.35}
+  .tabbar{padding:0 12px 9px;gap:6px}
+  .tabbar button{padding:11px 15px;min-height:44px;font-size:13.5px}
+  .panel,.card{padding:14px;border-radius:10px}
+  .section-head h2{font-size:17px}
+  .section-head .btn-row{width:100%}
+  .section-head .btn-row .btn{flex:1 1 auto;justify-content:center}
+  .section-head>.btn{width:100%;justify-content:center}
+  .controls-row{gap:18px}
+  .btn{min-height:44px;padding:10px 14px}
+  .btn-sm{min-height:40px}
+  .controls .btn-row .btn{flex:1 1 42%;justify-content:center}
+  .signoff-grid{grid-template-columns:1fr}
+  input[type="text"],input[type="search"],input[type="date"],input[type="email"],select,textarea{font-size:16px;padding:11px 12px;min-height:44px}
+  textarea{min-height:0}
+  .filters{flex-direction:column;align-items:stretch}
+  .filters input[type="search"],.filters select{flex:1 1 auto;width:100%}
+  .kpi-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .kpi{padding:12px 13px}
+  .kpi .kpi-label{font-size:11px}
+  .kpi .kpi-value{font-size:24px}
+  .kpi .kpi-sub{font-size:11.5px;line-height:1.4}
+  .insights{font-size:14px;line-height:1.55;padding-left:18px}
+  .donut-wrap{justify-content:center}
+  .donut{width:132px;height:132px}
+  .donut span{width:76px;height:76px;font-size:15px}
+  .legend{font-size:12.5px;line-height:1.75}
+  .bar-row{grid-template-columns:minmax(92px,1.3fr) 1.7fr 54px;font-size:12px;gap:8px}
+  .bar-track{height:14px}
+  .table-scroll{-webkit-overflow-scrolling:touch}
+  table{min-width:640px;font-size:12.5px}
+  thead th{padding:9px 10px;font-size:11.5px}
+  tbody td{padding:8px 10px}
+  .progress{width:78px}
+  .pill{font-size:11px;padding:3px 8px}
+  .modal-backdrop{padding:12px 10px}
+  .modal{padding:16px;border-radius:12px}
+  .modal-actions .btn{flex:1 1 100%;justify-content:center;min-height:48px}
+  .toast{left:12px;right:12px;transform:none;bottom:12px}
+  .footer{font-size:12.5px}
+}
+@media(max-width:380px){
+  .brand h1{font-size:16px}
+  .tabbar button{padding:11px 12px;font-size:13px}
+  .kpi .kpi-value{font-size:22px}
+  .kpi-grid{grid-template-columns:repeat(auto-fit,minmax(138px,1fr))}
+}

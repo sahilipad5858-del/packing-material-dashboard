@@ -1,0 +1,14 @@
+{
+  "name": "Malpani Packing Material Dashboard",
+  "short_name": "Packing Dashboard",
+  "description": "Stock overview, low-stock alerts and late PO follow-up mails — Malpani Products Pvt Ltd",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "theme_color": "#0f2a44",
+  "background_color": "#eef2f6",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
