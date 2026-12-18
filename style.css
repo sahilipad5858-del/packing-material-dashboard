@@ -126,6 +126,9 @@ td.num,th.num{text-align:right}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 20px;border-radius:10px;z-index:200;font-weight:600;box-shadow:0 8px 30px rgba(0,0,0,.3);max-width:90vw;text-align:center}
 .footer{color:var(--grey);font-size:13px;line-height:1.6;padding:6px 2px 30px}
 .drag-over{outline:3px dashed var(--accent2);outline-offset:-6px}
+.load-help{border:2px solid var(--red);background:#fff5f5;margin-bottom:16px;line-height:1.55}
+.load-help h3{color:var(--red);margin-bottom:8px}
+.load-help p{margin:0}
 /* ---- Android / small-phone perfect fit ---- */
 .tabbar{scrollbar-width:none}
 .tabbar::-webkit-scrollbar{display:none}

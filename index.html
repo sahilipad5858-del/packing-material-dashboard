@@ -6,11 +6,11 @@
 <meta name="theme-color" content="#0f2a44">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="assets/icon-192.png" type="image/png">
-<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="icon" href="assets/icon-192.png?v=2" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon-192.png?v=2">
 <title>Malpani Products — Packing Material Stock &amp; PO Follow-up Dashboard</title>
 <meta name="description" content="Packing material stock overview, low-stock alerts and late PO follow-up mail drafts. Upload the two Excel files and the dashboard rebuilds instantly.">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 </head>
 <body>
@@ -18,7 +18,7 @@
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand">
-      <div class="brand-logo"><img src="assets/logo.png" alt="Malpani Group logo"></div>
+      <div class="brand-logo"><img src="assets/logo.png?v=2" alt="Malpani Group logo"></div>
       <div>
         <h1>Packing Material Dashboard</h1>
         <p>Malpani Products Pvt Ltd &middot; Stock overview, low-stock risk &amp; pending PO follow-up</p>
@@ -35,6 +35,12 @@
 </header>
 
 <div class="wrap">
+
+  <div class="load-help panel" id="loadHelp" hidden>
+    <h3>⚠ The dashboard did not finish loading on this PC</h3>
+    <p>Please try these steps (2 minutes): <b>1)</b> Hard-refresh this page with <b>Ctrl + Shift + R</b>. <b>2)</b> Open the link in a fresh <b>Chrome / Edge Incognito (InPrivate) window</b>. <b>3)</b> Make sure the address starts with <b>sahilipad5858-del.github.io</b> (not github.com) and your internet is on. <b>4)</b> Temporarily disable VPN/ad-blocker for this site. <a href="?fresh=2">Click here to reload a fresh copy</a>.</p>
+  </div>
+  <noscript><div class="load-help panel"><h3>JavaScript is disabled</h3><p>This dashboard needs JavaScript enabled in your browser settings to load the Excel data. Please enable JavaScript and reload.</p></div></noscript>
 
   <!-- ============ DATA CONTROLS ============ -->
   <section class="panel controls" id="data-controls">
@@ -237,7 +243,19 @@
 
 <div class="toast" id="toast" hidden></div>
 
-<script src="data/sample-data.js"></script>
-<script src="app.js"></script>
+<script src="data/sample-data.js?v=3"></script>
+<script src="app.js?v=3"></script>
+<script>
+/* Load-failure detector: if the main app did not render KPIs within 5s, show help instead of a blank page. */
+window.addEventListener("load", function () {
+  setTimeout(function () {
+    var k = document.getElementById("kpiGrid");
+    if (k && k.children.length === 0) {
+      var b = document.getElementById("loadHelp");
+      if (b) b.hidden = false;
+    }
+  }, 5000);
+});
+</script>
 </body>
 </html>
